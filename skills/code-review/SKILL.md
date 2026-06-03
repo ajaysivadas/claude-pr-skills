@@ -52,7 +52,7 @@ git diff release/mutual-funds-v0.1...HEAD --stat
 **NEVER use a different branch name than what was detected.** If you detected `main` but write `develop` in a command, that is an error.
 
 ### 1.3 Detect Project Standards
-- Check for `.editorconfig`, `analysis_options.yaml`, `.eslintrc`, `pyproject.toml`, `.golangci.yml`
+- Check for `.editorconfig`, `analysis_options.yaml`, `.eslintrc`, `pyproject.toml`, `.golangci.yml`, `checkstyle.xml`, `pom.xml`, `build.gradle`/`build.gradle.kts`
 - Look for existing patterns in similar files
 - Check `CONTRIBUTING.md` or style guides
 - Identify the tech stack and frameworks used
@@ -246,6 +246,20 @@ Review the code quality across these dimensions:
 - [ ] Mutable default arguments avoided?
 - [ ] Proper async/await (no blocking in async)?
 - [ ] Proper logging instead of `print()`?
+
+#### Java
+- [ ] Resources closed via try-with-resources (no leaked streams/connections)?
+- [ ] `Optional` used instead of returning `null` from APIs?
+- [ ] Checked exceptions handled meaningfully (not swallowed or rethrown as `RuntimeException` without context)?
+- [ ] `equals()` and `hashCode()` overridden together and consistent with `compareTo()`?
+- [ ] Collections returned as immutable / defensively copied where mutation would break invariants?
+- [ ] Concurrency primitives correct (`volatile`, `synchronized`, `AtomicX`, thread-safe collections); no double-checked locking bugs?
+- [ ] Streams used without side effects in intermediate ops; terminal ops not ignored?
+- [ ] Nullability annotated (`@Nullable` / `@NonNull`) and respected at boundaries?
+- [ ] Dependency injection scopes correct (no singleton holding request-scoped state)?
+- [ ] Logging uses parameterized form (`log.info("x={}", x)`) instead of string concatenation?
+- [ ] Spring-specific: `@Transactional` placed on public methods, propagation/rollback rules correct, no self-invocation bypassing the proxy?
+- [ ] JPA/Hibernate: no N+1 queries, lazy fields not accessed outside session, `@Transactional(readOnly = true)` on read paths?
 
 ---
 

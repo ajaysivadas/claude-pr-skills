@@ -6,7 +6,7 @@ A set of [Claude Code](https://claude.com/claude-code) skills that turn pull-req
 2. **`/fix-pr-comments`** — Interactively addresses each open review comment: AI scores confidence, detects conflicts between comments, writes tests first, implements fixes in dependency order, and posts replies.
 3. **`/verify-pr-comments`** — Verifies that each fix actually addresses the original reviewer concern, then resolves the GitHub review threads via GraphQL.
 
-These skills are **fully generic** — no company-specific paths, branches, conventions, or stacks. Base branch and test framework are auto-detected. Language-specific checks cover TypeScript/React, Dart/Flutter, Go, and Python.
+Base branch and test framework are auto-detected. Language-specific checks cover TypeScript/React, Dart/Flutter, Go, Python, and Java.
 
 ---
 
@@ -79,7 +79,7 @@ Seven phases:
 
 1. **Context gathering** — detects base branch via `gh pr view`, gathers diff stats and commit log, identifies project standards (`.editorconfig`, `analysis_options.yaml`, `.eslintrc`, `pyproject.toml`, `.golangci.yml`).
 2. **Risk classification** — tags PR as HIGH (auth, payments, migrations) / MEDIUM (features, APIs) / LOW (UI, docs, tests).
-3. **Technical review** — 13 dimensions including OWASP Top 10, performance, error handling, concurrency, accessibility, backwards compatibility, and language-specific checks for Dart/Flutter, TS/React, Go, Python.
+3. **Technical review** — 13 dimensions including OWASP Top 10, performance, error handling, concurrency, accessibility, backwards compatibility, and language-specific checks for Dart/Flutter, TS/React, Go, Python, Java.
 4. **Business logic review** — correctness, edge cases, UX, business rules, compliance (GDPR/HIPAA/PCI-DSS).
 5. **Summary report** — Critical/Major/Minor issue tables with file + line + suggested fix.
 6. **Approval gate** — pauses for your `yes` / `yes, except #X` before posting.
@@ -93,7 +93,7 @@ Five phases with **three hard checkpoints** — won't proceed without your input
 /fix-pr-comments [--pr N] [--author user] [--since 24h|7d] [--dry-run]
 ```
 
-- **Phase 1:** Fetches unresolved review threads via GraphQL (filters out already-resolved). Auto-detects test framework: Jest / Mocha / Vitest / pytest / Go test / Flutter.
+- **Phase 1:** Fetches unresolved review threads via GraphQL (filters out already-resolved). Auto-detects test framework: Jest / Mocha / Vitest / pytest / Go test / Flutter / JUnit (Maven/Gradle).
 - **Phase 2 → Checkpoint 1:** Posts quick summary table + detailed per-comment analysis with confidence %, conflict detection, related groupings. Waits for per-comment instructions (`all`, `skip #N`, `defer #N to PR #456`, `fix but use X`).
 - **Phase 3 → Checkpoint 2:** Builds fix plan with before/after snippets, test-case table, draft replies, conflict-aware implementation order. Waits for `approved`.
 - **Phase 4 → Checkpoint 3:** Test-first: writes tests, confirms they fail, implements fixes in order, runs tests/lint/typecheck, reports regression check. Waits for approval to post replies.
@@ -119,7 +119,6 @@ Six phases:
 
 ## Key Design Properties
 
-- **Generic by construction** — no hardcoded repos, orgs, paths, or conventions.
 - **Approval gates everywhere** — every state-mutating action (file edits, GitHub API writes) sits behind explicit user confirmation.
 - **Test-first fixes** — `/fix-pr-comments` always writes tests before implementation and confirms they fail.
 - **Separation of concerns** — fixing and resolving are two distinct skills with different permission requirements.
@@ -149,7 +148,7 @@ description: One-line trigger description shown to Claude.
 
 ## Contributing
 
-PRs welcome. Keep skills generic — anything company-specific belongs in a fork or a separate `team-overrides/` folder.
+PRs welcome. Anything company-specific belongs in a fork or a separate `team-overrides/` folder.
 
 ---
 

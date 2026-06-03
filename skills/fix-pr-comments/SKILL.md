@@ -77,6 +77,8 @@ fi
 if [ -f "pytest.ini" ] || [ -f "pyproject.toml" ]; then TEST_FRAMEWORK="pytest"; fi
 if [ -f "go.mod" ]; then TEST_FRAMEWORK="go test"; fi
 if [ -f "pubspec.yaml" ]; then TEST_FRAMEWORK="flutter test"; fi
+if [ -f "pom.xml" ]; then TEST_FRAMEWORK="mvn test"; fi
+if [ -f "build.gradle" ] || [ -f "build.gradle.kts" ]; then TEST_FRAMEWORK="gradle test"; fi
 
 echo "Test framework: $TEST_FRAMEWORK"
 ```
@@ -463,6 +465,12 @@ go test ./... -v -run "TestName"
 
 # Flutter
 flutter test [files]
+
+# Java (Maven)
+mvn test -Dtest=ClassName#methodName
+
+# Java (Gradle)
+./gradlew test --tests "fully.qualified.ClassName.methodName"
 ```
 
 Report:
@@ -499,10 +507,10 @@ Status: Complete
 
 ```bash
 # Run all tests
-npm test  # or pytest -v / go test ./... / flutter test
+npm test  # or pytest -v / go test ./... / flutter test / mvn test / ./gradlew test
 
 # Run linter
-npm run lint  # or flake8 . / golangci-lint run / flutter analyze
+npm run lint  # or flake8 . / golangci-lint run / flutter analyze / mvn checkstyle:check / ./gradlew check
 
 # Run type check
 npx tsc --noEmit  # or mypy . / go vet ./...
